@@ -3,67 +3,178 @@
 @tailwind utilities;
 
 @keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* One heartbeat sweeping across the monitor screen. */
+@keyframes sweep {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  70% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply font-sans text-rich-black bg-white;
-    line-height: 1.5;
+    @apply font-sans text-ink bg-paper;
+    line-height: 1.6;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
-    line-height: 1.2;
+  h1, h2, h3 {
+    @apply font-display font-bold;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.cover');
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center px-8 py-4 bg-rich-black text-white font-sans font-medium text-sm tracking-wider uppercase transition-all duration-300 hover:bg-gold;
+  .btn-buy {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-cover text-paper font-label font-semibold text-lg uppercase rounded-sm;
+    letter-spacing: 0.12em;
+    box-shadow: 0 4px 0 theme('colors.cover-deep');
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  .btn-buy:hover {
+    @apply bg-cover-deep;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 theme('colors.ink');
+  }
+  .btn-buy:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 theme('colors.ink');
   }
 
-  .btn-outline {
-    @apply inline-flex items-center justify-center px-8 py-4 border border-rich-black text-rich-black font-sans font-medium text-sm tracking-wider uppercase transition-all duration-300 hover:bg-rich-black hover:text-white;
+  .btn-plain {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-ink text-ink font-label font-medium text-base uppercase rounded-sm transition-colors duration-200;
+    letter-spacing: 0.12em;
+  }
+  .btn-plain:hover {
+    @apply bg-ink text-paper;
   }
 
-  .section-padding {
-    @apply px-6 md:px-12 lg:px-24 py-24 md:py-32;
+  .eyebrow {
+    @apply font-label text-sm font-medium uppercase text-cover;
+    letter-spacing: 0.22em;
   }
 
-  .reveal {
-    opacity: 0;
+  .section {
+    @apply px-6 md:px-12 lg:px-24 py-20 md:py-28;
   }
 
-  .reveal.visible {
-    animation: fadeInUp 0.8s ease-out forwards;
+  .field {
+    @apply w-full px-4 py-3 bg-white border-2 border-ink/20 rounded-sm text-base text-ink transition-colors;
+  }
+  .field::placeholder {
+    @apply text-ink-soft/60;
+  }
+  .field:focus {
+    @apply border-cover;
+    outline: none;
+  }
+
+  .cover-tilt {
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+    box-shadow: 0 24px 48px -16px rgb(21 23 28 / 0.35), 0 2px 6px rgb(21 23 28 / 0.12);
+  }
+  .cover-tilt:hover {
+    transform: perspective(900px) rotateY(-7deg) rotateX(2deg) scale(1.02);
+    box-shadow: 24px 32px 56px -18px rgb(21 23 28 / 0.4), 0 2px 6px rgb(21 23 28 / 0.12);
   }
 
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
+
+  /* Scroll reveal. The .reveal class is added by useScrollReveal, so the page
+     stays fully visible if scripts fail. */
+  .reveal {
+    opacity: 0;
+  }
+  .reveal.visible {
+    animation: fadeInUp 0.7s ease-out forwards;
+  }
+
+  /* Heart-monitor divider: the line draws itself once it scrolls into view. */
+  .pulse-line path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .pulse-line.reveal {
+    opacity: 1;
+  }
+  .pulse-line.reveal path {
+    stroke-dashoffset: 1;
+  }
+  .pulse-line.reveal.visible {
+    animation: none;
+  }
+  .pulse-line.reveal.visible path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.6s ease-out;
+  }
+
+  .monitor-sweep {
+    stroke-dasharray: 1;
+    animation: sweep 3.2s linear infinite;
+  }
+  .monitor-blink {
+    animation: blink 1.6s ease-in-out infinite;
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+    animation: none;
+  }
+  .pulse-line.reveal path,
+  .pulse-line.reveal.visible path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .animate-float,
+  .monitor-blink {
+    animation: none;
+  }
+  .monitor-sweep {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .cover-tilt,
+  .cover-tilt:hover,
+  .btn-buy,
+  .btn-buy:hover {
+    transition: none;
+    transform: none;
   }
 }

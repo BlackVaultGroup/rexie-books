@@ -1,41 +1,36 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import BuyButton from '@/components/BuyButton';
+import cover from '@/assets/housebroken-cover.jpg';
 
 export default function Hero() {
-  const titleRef = useScrollReveal<HTMLDivElement>();
-  const imageRef = useScrollReveal<HTMLDivElement>(200);
+  const textRef = useScrollReveal<HTMLDivElement>();
+  const coverRef = useScrollReveal<HTMLDivElement>(150);
 
   return (
-    <section id="home" className="min-h-screen flex items-center section-padding pt-32 md:pt-24">
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-        <div ref={titleRef}>
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-rich-black leading-[1.1] mb-6">
-            FALSE<br />MODESTY<br />ASIDE
-          </h1>
-          <p className="text-secondary-gray text-lg md:text-xl font-light leading-relaxed mb-4 max-w-lg">
-            "A bold exploration of confidence, humility, and the courage to embrace your true potential."
-          </p>
-          <p className="text-secondary-gray text-base leading-relaxed mb-10 max-w-lg">
-            In a world that rewards self-deprecation and punishes ambition, this book challenges you to step fully into who you are—without apology, without pretense, and without false modesty.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a href="#buy" className="btn-primary">Order Now</a>
-            <a href="#about" className="btn-outline">Learn More</a>
+    <section id="home" className="section pt-32 lg:pt-48 pb-16 md:pb-20">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div ref={coverRef} className="flex flex-col items-center gap-8 lg:order-2">
+          <div className="animate-float">
+            <img
+              src={cover}
+              alt="Front cover of Housebroken by David Fletcher: a heart monitor showing the outline of a small dog, stamped Based on a True Story"
+              width={886}
+              height={1332}
+              fetchPriority="high"
+              className="cover-tilt w-64 sm:w-72 lg:w-[22rem] h-auto rounded-sm"
+            />
           </div>
+          <BuyButton />
         </div>
 
-        <div ref={imageRef} className="flex justify-center lg:justify-end">
-          <div className="animate-float">
-            <div className="w-72 md:w-80 lg:w-96 aspect-[2/3] bg-rich-black flex items-center justify-center rounded-sm shadow-2xl">
-              <div className="text-center px-8">
-                <div className="w-12 h-px bg-gold mx-auto mb-6" />
-                <p className="font-serif text-white text-2xl md:text-3xl font-semibold leading-tight mb-2">
-                  FALSE<br />MODESTY<br />ASIDE
-                </p>
-                <div className="w-12 h-px bg-gold mx-auto mt-6 mb-6" />
-                <p className="text-gold text-xs uppercase tracking-[0.3em]">David Fletcher</p>
-              </div>
-            </div>
-          </div>
+        <div ref={textRef} className="text-center lg:text-left lg:order-1 min-w-0">
+          <p className="eyebrow mb-5">A Rexie Books release</p>
+          <h1 className="text-[2.75rem] sm:text-6xl lg:text-7xl text-ink mb-6">Housebroken</h1>
+          <p className="text-xl md:text-2xl text-ink-soft leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+            An absurd, unruly comedy that looks like a children&rsquo;s book but reads like nothing
+            children should ever get their hands on.
+          </p>
+          <p className="font-display text-lg text-ink">by David Fletcher</p>
         </div>
       </div>
     </section>

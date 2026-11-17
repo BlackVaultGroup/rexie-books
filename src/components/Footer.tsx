@@ -1,77 +1,22 @@
-import { Twitter, Instagram, Linkedin } from 'lucide-react';
+import logo from '@/assets/rexie-books-logo.png';
+import { CONTACT_EMAIL } from '@/config';
 
 export default function Footer() {
   return (
-    <footer className="px-6 md:px-12 lg:px-24 py-16 bg-rich-black text-white">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+    <footer className="px-6 md:px-12 lg:px-24 py-12 bg-ink text-paper">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="flex items-center gap-4">
+          <img src={logo} alt="" width={320} height={320} loading="lazy" className="w-14 h-14" />
           <div>
-            <h3 className="font-serif text-2xl font-semibold mb-4">
-              False Modesty Aside
-            </h3>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              A bold exploration of confidence, humility, and the courage to embrace your true potential.
-            </p>
-          </div>
-
-          <div>
-            <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">
-              David Fletcher
-            </p>
-            <ul className="space-y-2">
-              <li>
-                <a href="#about" className="text-sm text-gray-300 hover:text-gold transition-colors">
-                  About the Book
-                </a>
-              </li>
-              <li>
-                <a href="#author" className="text-sm text-gray-300 hover:text-gold transition-colors">
-                  Author
-                </a>
-              </li>
-              <li>
-                <a href="#buy" className="text-sm text-gray-300 hover:text-gold transition-colors">
-                  Purchase
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="text-sm text-gray-300 hover:text-gold transition-colors">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">
-              Connect
-            </p>
-            <div className="flex gap-4">
-              <a href="#" className="text-gray-400 hover:text-gold transition-colors" aria-label="Twitter">
-                <Twitter size={20} strokeWidth={1.5} />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-gold transition-colors" aria-label="Instagram">
-                <Instagram size={20} strokeWidth={1.5} />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-gold transition-colors" aria-label="LinkedIn">
-                <Linkedin size={20} strokeWidth={1.5} />
-              </a>
-            </div>
+            <p className="font-display font-bold text-lg">Rexie Books</p>
+            <p className="text-sm text-paper/70">Home of Housebroken by David Fletcher</p>
           </div>
         </div>
-
-        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-xs">
-            &copy; {new Date().getFullYear()} David Fletcher. All rights reserved.
-          </p>
-          <div className="flex gap-6">
-            <a href="#" className="text-gray-500 text-xs hover:text-gold transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-gray-500 text-xs hover:text-gold transition-colors">
-              Terms
-            </a>
-          </div>
+        <div className="text-center md:text-right text-sm text-paper/70">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-paper underline underline-offset-4 hover:text-tan">
+            {CONTACT_EMAIL}
+          </a>
+          <p className="mt-2">&copy; {new Date().getFullYear()} Rexie Books. All rights reserved.</p>
         </div>
       </div>
     </footer>
