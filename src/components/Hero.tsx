@@ -1,36 +1,45 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import BuyButton from '@/components/BuyButton';
-import cover from '@/assets/housebroken-cover.jpg';
+import Book3D from '@/components/Book3D';
 
 export default function Hero() {
-  const textRef = useScrollReveal<HTMLDivElement>();
-  const coverRef = useScrollReveal<HTMLDivElement>(150);
+  const bookRef = useScrollReveal<HTMLDivElement>();
+  const headRef = useScrollReveal<HTMLDivElement>(150);
+  const textRef = useScrollReveal<HTMLDivElement>(300);
 
   return (
-    <section id="home" className="section pt-32 lg:pt-48 pb-16 md:pb-20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <div ref={coverRef} className="flex flex-col items-center gap-8 lg:order-2">
-          <div className="animate-float">
-            <img
-              src={cover}
-              alt="Front cover of Housebroken by David Fletcher: a heart monitor showing the outline of a small dog, stamped Based on a True Story"
-              width={886}
-              height={1332}
-              fetchPriority="high"
-              className="cover-tilt w-64 sm:w-72 lg:w-[22rem] h-auto rounded-sm"
-            />
-          </div>
+    <section id="home" className="section pt-36 lg:pt-44 pb-16 md:pb-24">
+      <div className="max-w-6xl mx-auto">
+        <div ref={bookRef} className="flex flex-col items-center gap-10">
+          <Book3D />
           <BuyButton />
         </div>
 
-        <div ref={textRef} className="text-center lg:text-left lg:order-1 min-w-0">
-          <p className="eyebrow mb-5">A Rexie Books release</p>
-          <h1 className="text-[2.75rem] sm:text-6xl lg:text-7xl text-ink mb-6">Housebroken</h1>
-          <p className="text-xl md:text-2xl text-ink-soft leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
-            An absurd, unruly comedy that looks like a children&rsquo;s book but reads like nothing
-            children should ever get their hands on.
-          </p>
-          <p className="font-display text-lg text-ink">by David Fletcher</p>
+        {/* The book summary sits directly under the cover. */}
+        <div
+          id="book"
+          className="mt-20 lg:mt-28 grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-8 lg:gap-16"
+        >
+          <div ref={headRef} className="min-w-0">
+            <p className="eyebrow mb-4">A Rexie Books release</p>
+            <h1 className="text-5xl md:text-6xl text-ink mb-4">Housebroken</h1>
+            <p className="font-display text-lg text-ink-soft">by David Fletcher</p>
+          </div>
+
+          <div ref={textRef} className="min-w-0 flex flex-col gap-6 max-w-[62ch]">
+            <p className="text-xl md:text-2xl text-ink leading-relaxed">
+              Housebroken is an absurd, unruly comedy that looks like a children&rsquo;s book but
+              reads like nothing children should ever get their hands on.
+            </p>
+            <p className="text-lg md:text-xl text-ink-soft leading-relaxed">
+              When Rexie barks, twins Jack and Elliot understand every word, and when the boys talk,
+              Rexie understands right back. Their classroom at Coughington Elementary is already less
+              than welcoming, thanks to their teacher, Mrs. Binks, and her prize pupil, Bobby
+              Beeswax, who is the boys&rsquo; nemesis. When an outbreak of bizarre medical conditions
+              threatens the community&rsquo;s already tenuous balance, Jack and Elliot need to find
+              answers, and Dr. House ain&rsquo;t walking through that door.
+            </p>
+          </div>
         </div>
       </div>
     </section>

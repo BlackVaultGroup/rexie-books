@@ -4,8 +4,8 @@ import logo from '@/assets/rexie-books-logo.png';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
+  { label: 'The Book', href: '#book' },
   { label: 'About the Author', href: '#author' },
-  { label: 'Books', href: '#books' },
   { label: 'Contact', href: '#contact' },
   { label: 'Videos', href: '#videos' },
 ];
@@ -61,7 +61,7 @@ export default function Navigation() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="font-label text-sm font-medium uppercase tracking-[0.16em] text-ink hover:text-cover transition-colors duration-200 underline-offset-8 hover:underline decoration-2"
+                  className="nav-link font-label text-sm font-medium uppercase tracking-[0.16em] text-ink hover:text-cover transition-colors duration-200"
                 >
                   {link.label}
                 </a>

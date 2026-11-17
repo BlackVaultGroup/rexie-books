@@ -10,14 +10,15 @@ export default function Author() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20 items-center">
         <div ref={imageRef} className="flex justify-center lg:justify-start">
           <div className="relative w-64 sm:w-80 lg:w-full max-w-sm">
-            <div className="absolute -bottom-4 -left-4 w-full h-full bg-tan rounded-sm" aria-hidden="true" />
+            {/* The tan block slides in first, then the portrait wipes up over it. */}
+            <div className="portrait-backing absolute -bottom-4 -left-4 w-full h-full bg-tan rounded-sm" aria-hidden="true" />
             <img
               src={portrait}
               alt="David Fletcher, seated on a stool, wearing glasses and a black mock-neck sweater"
               width={1000}
               height={1386}
               loading="lazy"
-              className="relative w-full h-auto rounded-sm"
+              className="portrait-photo relative w-full h-auto rounded-sm"
             />
           </div>
         </div>

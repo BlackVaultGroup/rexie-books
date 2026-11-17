@@ -1,7 +1,6 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import Author from '@/components/Author';
-import Books from '@/components/Books';
 import Contact from '@/components/Contact';
 import Videos from '@/components/Videos';
 import Footer from '@/components/Footer';
@@ -21,7 +20,6 @@ function App() {
         <Hero />
         <PulseDivider />
         <Author />
-        <Books />
         <Contact />
         <PulseDivider />
         <Videos />
