@@ -47,7 +47,9 @@ export default function Contact() {
         </div>
 
         <div ref={formRef} className="min-w-0 bg-paper-dim border-2 border-ink/10 rounded-sm p-6 sm:p-10">
-          <h3 className="text-2xl md:text-3xl text-ink mb-3">Get on the list</h3>
+          <h3 className="text-2xl md:text-3xl text-ink mb-3">
+            Please take a seat. Dr.&nbsp;House is not coming.
+          </h3>
           <p className="text-lg text-ink-soft leading-relaxed mb-6">
             Be first to see the latest videos, and to receive updates on new books.
           </p>
@@ -55,7 +57,7 @@ export default function Contact() {
           {status === 'ok' ? (
             <p role="status" className="flex items-start gap-3 text-lg font-medium text-cover">
               <Check size={24} className="shrink-0 mt-0.5" aria-hidden="true" />
-              You&rsquo;re on the list{firstName.trim() ? `, ${firstName.trim()}` : ''}. Thanks.
+              You&rsquo;re on the list{firstName.trim() ? `, ${firstName.trim()}` : ''}. Rexie has been informed.
             </p>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -104,7 +106,8 @@ export default function Contact() {
           )}
 
           <p className="mt-6 text-sm text-ink-soft">
-            We <strong className="text-ink">DO NOT</strong> sell, trade, or barter your information.
+            We <strong className="text-ink">DO NOT</strong> sell, trade, or barter your information. Rexie guards
+            it, and Rexie only talks to twins.
           </p>
         </div>
       </div>
