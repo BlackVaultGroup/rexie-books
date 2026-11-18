@@ -55,7 +55,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section" aria-labelledby="contact-heading">
-      <div className="max-w-2xl mx-auto flex flex-col gap-10">
+      <div className="max-w-xl mx-auto flex flex-col gap-8">
         <div ref={headRef}>
           <p className="eyebrow mb-4">Stay in touch</p>
           <h2 id="contact-heading" className="text-4xl md:text-5xl text-ink">
@@ -64,11 +64,11 @@ export default function Contact() {
         </div>
 
         {/* 1. Signup: first name and email */}
-        <div ref={signupRef} className="min-w-0 bg-paper-dim border-2 border-ink/10 rounded-sm p-6 sm:p-10">
-          <h3 className="text-2xl md:text-3xl text-ink mb-3">
+        <div ref={signupRef} className="min-w-0 bg-paper-dim border-2 border-ink/10 rounded-sm p-5 sm:p-7">
+          <h3 className="text-xl md:text-2xl text-ink mb-2">
             Please take a seat. Dr.&nbsp;House is not coming.
           </h3>
-          <p className="text-lg text-ink-soft leading-relaxed mb-6">
+          <p className="text-base md:text-lg text-ink-soft leading-relaxed mb-5">
             Be first to see the latest videos, and to receive updates on new books.
           </p>
 
@@ -78,7 +78,7 @@ export default function Contact() {
               You&rsquo;re on the list{firstName.trim() ? `, ${firstName.trim()}` : ''}. Rexie has been informed.
             </p>
           ) : (
-            <form onSubmit={handleSignup} className="flex flex-col gap-4">
+            <form onSubmit={handleSignup} className="flex flex-col gap-3">
               <div>
                 <label htmlFor="signup-first-name" className={labelClass}>
                   First name
@@ -111,7 +111,7 @@ export default function Contact() {
                   className="field"
                 />
               </div>
-              <button type="submit" disabled={signupStatus === 'sending'} className="btn-buy mt-2 disabled:opacity-60">
+              <button type="submit" disabled={signupStatus === 'sending'} className="btn-buy mt-1 disabled:opacity-60">
                 {signupStatus === 'sending' ? 'Sending' : 'Sign me up'}
                 <Send size={16} aria-hidden="true" />
               </button>
@@ -123,22 +123,22 @@ export default function Contact() {
             </form>
           )}
 
-          <p className="mt-6 text-sm text-ink-soft">
+          <p className="mt-5 text-sm text-ink-soft">
             We <strong className="text-ink">DO NOT</strong> sell, trade, or barter your information. Rexie guards
             it, and Rexie only talks to twins.
           </p>
         </div>
 
         {/* 2. Mailbag: anonymous comments, saved to the same Supabase project */}
-        <div ref={mailbagRef} id="mailbag" className="min-w-0 border-2 border-ink/10 rounded-sm p-6 sm:p-10">
-          <h3 className="flex items-center gap-3 text-2xl md:text-3xl text-ink mb-3">
-            <Mail size={26} className="shrink-0 text-cover" aria-hidden="true" />
+        <div ref={mailbagRef} id="mailbag" className="min-w-0 border-2 border-ink/10 rounded-sm p-5 sm:p-7">
+          <h3 className="flex items-center gap-3 text-xl md:text-2xl text-ink mb-2">
+            <Mail size={22} className="shrink-0 text-cover" aria-hidden="true" />
             The Mailbag
           </h3>
-          <p className="text-lg text-ink-soft leading-relaxed mb-2">
+          <p className="text-base md:text-lg text-ink-soft leading-relaxed mb-1">
             Hit us up via the mailbag. Let us know how we&rsquo;re doing.
           </p>
-          <p className="text-sm text-ink-soft mb-6">
+          <p className="text-sm text-ink-soft mb-5">
             Comments are anonymous. We don&rsquo;t ask for your name or email, so we can&rsquo;t write back.
           </p>
 
@@ -153,7 +153,7 @@ export default function Contact() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleComment} className="flex flex-col gap-4">
+            <form onSubmit={handleComment} className="flex flex-col gap-3">
               <div>
                 <label htmlFor="mailbag-comment" className={labelClass}>
                   Your comment
@@ -161,20 +161,20 @@ export default function Contact() {
                 <textarea
                   id="mailbag-comment"
                   name="comment"
-                  rows={5}
+                  rows={4}
                   maxLength={COMMENT_MAX}
                   required
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   aria-describedby="mailbag-count"
-                  className="field resize-y min-h-[8rem]"
+                  className="field resize-y min-h-[6.5rem]"
                 />
                 <p id="mailbag-count" className="mt-1 text-right text-xs text-ink-soft tabular-nums">
                   {comment.length} / {COMMENT_MAX}
                 </p>
               </div>
               {/* Hidden from people; bots that fill every field give themselves away. */}
-              <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+              <div className="hp-field" aria-hidden="true">
                 <label htmlFor="mailbag-website">Website</label>
                 <input
                   id="mailbag-website"
