@@ -23,3 +23,16 @@ export async function subscribe(firstName: string, email: string): Promise<Subsc
     return 'error';
   }
 }
+
+export type CommentResult = 'ok' | 'unavailable' | 'error';
+
+/** Adds one anonymous comment to the `comments` table. Stores the text only. */
+export async function sendComment(message: string): Promise<CommentResult> {
+  if (!supabase) return 'unavailable';
+  try {
+    const { error } = await supabase.from('comments').insert({ message: message.trim() });
+    return error ? 'error' : 'ok';
+  } catch {
+    return 'error';
+  }
+}
