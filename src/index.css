@@ -85,6 +85,26 @@
     box-shadow: 0 1px 0 theme('colors.ink');
   }
 
+  /* Compact version for the header. */
+  .btn-buy--small {
+    @apply px-4 py-2 text-sm gap-1.5 whitespace-nowrap;
+    letter-spacing: 0.1em;
+    box-shadow: 0 3px 0 theme('colors.cover-deep');
+  }
+  .btn-buy--small:hover {
+    box-shadow: 0 4px 0 theme('colors.ink');
+  }
+
+  /* For blue or dark backgrounds. */
+  .btn-buy--inverse {
+    @apply bg-paper text-cover;
+    box-shadow: 0 4px 0 theme('colors.ink');
+  }
+  .btn-buy--inverse:hover {
+    @apply bg-tan text-ink;
+    box-shadow: 0 6px 0 theme('colors.ink');
+  }
+
   .btn-plain {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-ink text-ink font-label font-medium text-base uppercase rounded-sm transition-colors duration-200;
     letter-spacing: 0.12em;

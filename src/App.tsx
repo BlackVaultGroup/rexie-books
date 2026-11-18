@@ -4,6 +4,7 @@ import Author from '@/components/Author';
 import Contact from '@/components/Contact';
 import Videos from '@/components/Videos';
 import Footer from '@/components/Footer';
+import BuyBand from '@/components/BuyBand';
 import PulseDivider from '@/components/PulseDivider';
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
         <Contact />
         <PulseDivider />
         <Videos />
+        <BuyBand />
       </main>
       <Footer />
     </div>
