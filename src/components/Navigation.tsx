@@ -1,14 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import logo from '@/assets/rexie-books-logo.png';
+import { NAV_LINKS as navLinks } from '@/config';
 
-const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'The Book', href: '#book' },
-  { label: 'About the Author', href: '#author' },
-  { label: 'Contact', href: '#contact' },
-  { label: 'Videos', href: '#videos' },
-];
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);

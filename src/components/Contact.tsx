@@ -64,9 +64,11 @@ export default function Contact() {
         </div>
 
         {/* 1. Signup: first name and email */}
-        <div ref={signupRef} className="min-w-0 bg-paper-dim border-2 border-ink/10 rounded-sm p-5 sm:p-7">
-          <h3 className="text-xl md:text-2xl text-ink mb-2">
-            Please take a seat. Dr.&nbsp;House is not coming.
+        <div ref={signupRef} className="min-w-0 bg-paper-dim border-2 border-ink/10 rounded-sm p-4 sm:p-7">
+          <h3 className="text-[1.0625rem] sm:text-xl md:text-2xl text-ink mb-2">
+            Please take a seat.
+            <br />
+            Dr.&nbsp;House is not coming.
           </h3>
           <p className="text-base md:text-lg text-ink-soft leading-relaxed mb-5">
             Be first to see the latest videos, and to receive updates on new books.
@@ -130,10 +132,14 @@ export default function Contact() {
         </div>
 
         {/* 2. Anonymous comments, saved to the same Supabase project */}
-        <div ref={mailbagRef} id="mailbag" className="min-w-0 border-2 border-ink/10 rounded-sm p-5 sm:p-7">
-          <h3 className="flex items-start gap-3 text-xl md:text-2xl text-ink mb-2">
-            <PenLine size={22} className="shrink-0 mt-1 text-cover" aria-hidden="true" />
-            Leave a comment. Mrs.&nbsp;Binks won&rsquo;t grade it.
+        <div ref={mailbagRef} id="mailbag" className="min-w-0 border-2 border-ink/10 rounded-sm p-4 sm:p-7">
+          <h3 className="flex items-start gap-3 text-[1.0625rem] sm:text-xl md:text-2xl text-ink mb-2">
+            <PenLine size={22} className="hidden sm:block shrink-0 mt-1 text-cover" aria-hidden="true" />
+            <span>
+              Leave a comment.
+              <br />
+              Mrs.&nbsp;Binks won&rsquo;t grade it.
+            </span>
           </h3>
           <p className="text-base md:text-lg text-ink-soft leading-relaxed mb-1">
             Let us know how we&rsquo;re doing. No red pen, no detention.

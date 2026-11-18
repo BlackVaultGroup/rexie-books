@@ -24,7 +24,7 @@ export default function Hero() {
           <div ref={textRef} className="min-w-0 flex flex-col gap-6 max-w-[62ch]">
             <div>
               <p className="eyebrow mb-4">A Rexie Books release</p>
-              <h1 className="text-5xl md:text-6xl text-ink mb-3">Housebroken</h1>
+              <h1 className="text-[2.5rem] sm:text-5xl md:text-6xl text-ink mb-3">Housebroken</h1>
               <p className="font-display text-lg text-ink-soft">by David Fletcher</p>
             </div>
             <p className="text-xl md:text-2xl text-ink leading-relaxed">
