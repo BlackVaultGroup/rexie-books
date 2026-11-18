@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Send, Check, Mail } from 'lucide-react';
+import { Send, Check, PenLine } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { CONTACT_EMAIL } from '@/config';
 import { subscribe, sendComment, type SubscribeResult, type CommentResult } from '@/lib/supabase';
@@ -14,7 +14,7 @@ const signupErrors: Partial<Record<SignupStatus, string>> = {
 };
 
 const commentErrors: Partial<Record<CommentStatus, string>> = {
-  unavailable: `The mailbag is not open yet. Try again soon, or email ${CONTACT_EMAIL}.`,
+  unavailable: `Comments are not switched on yet. Try again soon, or email ${CONTACT_EMAIL}.`,
   error: 'Your comment did not go through. Try again in a moment.',
 };
 
@@ -55,7 +55,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section" aria-labelledby="contact-heading">
-      <div className="max-w-xl mx-auto flex flex-col gap-8">
+      <div className="max-w-[41rem] mx-auto flex flex-col gap-8">
         <div ref={headRef}>
           <p className="eyebrow mb-4">Stay in touch</p>
           <h2 id="contact-heading" className="text-4xl md:text-5xl text-ink">
@@ -129,14 +129,14 @@ export default function Contact() {
           </p>
         </div>
 
-        {/* 2. Mailbag: anonymous comments, saved to the same Supabase project */}
+        {/* 2. Anonymous comments, saved to the same Supabase project */}
         <div ref={mailbagRef} id="mailbag" className="min-w-0 border-2 border-ink/10 rounded-sm p-5 sm:p-7">
-          <h3 className="flex items-center gap-3 text-xl md:text-2xl text-ink mb-2">
-            <Mail size={22} className="shrink-0 text-cover" aria-hidden="true" />
-            The Mailbag
+          <h3 className="flex items-start gap-3 text-xl md:text-2xl text-ink mb-2">
+            <PenLine size={22} className="shrink-0 mt-1 text-cover" aria-hidden="true" />
+            Leave a comment. Mrs.&nbsp;Binks won&rsquo;t grade it.
           </h3>
           <p className="text-base md:text-lg text-ink-soft leading-relaxed mb-1">
-            Hit us up via the mailbag. Let us know how we&rsquo;re doing.
+            Let us know how we&rsquo;re doing. No red pen, no detention.
           </p>
           <p className="text-sm text-ink-soft mb-5">
             Comments are anonymous. We don&rsquo;t ask for your name or email, so we can&rsquo;t write back.
@@ -191,7 +191,7 @@ export default function Contact() {
                 disabled={commentStatus === 'sending' || !comment.trim()}
                 className="btn-buy disabled:opacity-60"
               >
-                {commentStatus === 'sending' ? 'Sending' : 'Drop it in the mailbag'}
+                {commentStatus === 'sending' ? 'Sending' : 'Send it'}
                 <Send size={16} aria-hidden="true" />
               </button>
               {commentErrors[commentStatus] && (
