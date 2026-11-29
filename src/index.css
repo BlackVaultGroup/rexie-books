@@ -289,17 +289,24 @@
     line-height: 0.86;
     color: theme('colors.cover');
     user-select: none;
+    /* Depth: a stacked darker edge (extruded letters), then a soft drop shadow. */
+    text-shadow:
+      0.006em 0.006em 0 #203D8C,
+      0.012em 0.012em 0 #1E3984,
+      0.018em 0.018em 0 #1C357C,
+      0.024em 0.024em 0 #1A3275,
+      0.030em 0.030em 0 #182E6C,
+      0.036em 0.036em 0 #162A63,
+      0.05em 0.07em 0.06em rgb(21 23 28 / 0.28),
+      0.04em 0.12em 0.18em rgb(21 23 28 / 0.18);
   }
   /* The book rides up over the lower half of the letters. */
   .hero-book {
     position: relative;
     z-index: 10;
-    /* Phones: overlap less, so the word stays readable above the book. */
-    --overlap: -0.38;
+    /* The book sits just under the title, clear of the letters. */
+    --overlap: 0.02;
     margin-top: calc(var(--fit-size) * var(--overlap));
-  }
-  @media (min-width: 768px) {
-    .hero-book { --overlap: -0.5; }
   }
   .hero-sub {
     position: relative;
@@ -318,12 +325,12 @@
   .glass-dock {
     position: relative;
     z-index: 10;
-    margin-top: 1.75rem;
+    margin-top: 1.25rem;
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
     max-width: 100%;
-    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+    padding: 0.5rem;
     border-radius: 9999px;
     background:
       linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.4));
@@ -349,7 +356,7 @@
   /* ---- 3D book ---------------------------------------------------- */
   .book-stage {
     position: relative;
-    padding: 1rem 2rem 2.5rem;
+    padding: 1rem 2rem 2rem;
   }
   .book-float {
     animation: float 6s ease-in-out infinite;
@@ -367,10 +374,10 @@
     transform: perspective(1600px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, 22deg));
   }
   @media (min-width: 640px) {
-    .book3d { --w: 18.5rem; }
+    .book3d { --w: 16rem; }
   }
   @media (min-width: 1024px) {
-    .book3d { --w: 19rem; }
+    .book3d { --w: 16.5rem; }
   }
   @media (max-width: 639px) {
     .book3d { --w: 13.5rem; }

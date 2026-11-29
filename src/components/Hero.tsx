@@ -3,7 +3,6 @@ import BuyButton from '@/components/BuyButton';
 import Book3D from '@/components/Book3D';
 import PatientChart from '@/components/PatientChart';
 import FitHeading from '@/components/FitHeading';
-import coverThumb from '@/assets/housebroken-cover.jpg';
 
 export default function Hero() {
   const stageRef = useScrollReveal<HTMLDivElement>();
@@ -11,7 +10,7 @@ export default function Hero() {
   const chartRef = useScrollReveal<HTMLDivElement>(300);
 
   return (
-    <section id="home" className="section pt-28 md:pt-32 pb-16 md:pb-24">
+    <section id="home" className="section pt-28 pb-16 md:pb-24">
       <div className="max-w-6xl mx-auto">
         {/* The title runs edge to edge; the 3D book floats in front of it. */}
         <div ref={stageRef} className="hero-stage">
@@ -27,19 +26,7 @@ export default function Hero() {
 
           {/* Frosted glass dock holding the main call to action. */}
           <div className="glass-dock">
-            <img
-              src={coverThumb}
-              alt=""
-              width={886}
-              height={1332}
-              className="w-7 h-auto rounded-[3px] shadow-sm shrink-0"
-            />
-            <span className="flex flex-col leading-tight min-w-0">
-              <span className="font-display font-bold text-sm text-ink truncate">Housebroken</span>
-              <span className="text-xs text-ink-soft truncate">by David Fletcher</span>
-            </span>
-            <span className="w-px h-7 bg-ink/15 shrink-0" aria-hidden="true" />
-            <BuyButton size="small" className="glass-dock__btn" />
+            <BuyButton className="glass-dock__btn" />
           </div>
         </div>
 
