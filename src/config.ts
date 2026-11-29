@@ -1,19 +1,10 @@
-/** Site-wide settings. Change values here, not inside components. */
-
-/** Store link for Housebroken. Leave empty until the real link is known. */
-export const BUY_URL = '';
-
-/** Where BUY NOW buttons point: the store when set, otherwise the book section. */
-export const buyHref = BUY_URL || '#book';
-export const buyIsExternal = BUY_URL !== '';
+/**
+ * Fixed site values. Values David may change after launch (store link,
+ * Instagram, form IDs) live in public/site-settings.json instead, which he
+ * edits on Bluehost without rebuilding the site.
+ */
 
 export const CONTACT_EMAIL = 'rexiebooks@gmail.com';
-
-/**
- * Instagram profile address, e.g. 'https://www.instagram.com/rexiebooks'.
- * While empty, the footer shows "Instagram coming soon" instead of a link.
- */
-export const INSTAGRAM_URL = '';
 
 /** Menu links, shared by the header and the footer. */
 export const NAV_LINKS = [

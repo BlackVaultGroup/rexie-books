@@ -1,12 +1,14 @@
 import { ArrowUp, Instagram, Mail } from 'lucide-react';
 import logo from '@/assets/rexie-books-logo.png';
-import { CONTACT_EMAIL, INSTAGRAM_URL, NAV_LINKS } from '@/config';
+import { CONTACT_EMAIL, NAV_LINKS } from '@/config';
+import { useSettings } from '@/settings-context';
 
 const headingClass = 'font-label text-sm font-medium uppercase tracking-[0.18em] text-tan mb-4';
 const linkClass =
   'inline-flex items-center gap-2 min-h-[44px] md:min-h-0 md:py-1 text-paper/85 hover:text-tan transition-colors';
 
 export default function Footer() {
+  const { instagramUrl } = useSettings();
   const year = new Date().getFullYear();
 
   return (
@@ -54,12 +56,12 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Social: Instagram is shown as "coming soon" until INSTAGRAM_URL is set in src/config.ts */}
+          {/* Social: Instagram shows as "coming soon" until instagramUrl is set in site-settings.json */}
           <div className="min-w-0">
             <p className={headingClass}>Follow</p>
-            {INSTAGRAM_URL ? (
+            {instagramUrl ? (
               <a
-                href={INSTAGRAM_URL}
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={linkClass}

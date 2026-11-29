@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { Send, Check, PenLine } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { CONTACT_EMAIL } from '@/config';
-import { subscribe, sendComment, type SubscribeResult, type CommentResult } from '@/lib/supabase';
+import { subscribe, sendComment, type FormResult } from '@/lib/forms';
+import { useSettings } from '@/settings-context';
 
-type SignupStatus = 'idle' | 'sending' | SubscribeResult;
-type CommentStatus = 'idle' | 'sending' | CommentResult;
+type SignupStatus = 'idle' | 'sending' | FormResult;
+type CommentStatus = 'idle' | 'sending' | FormResult;
 
 const signupErrors: Partial<Record<SignupStatus, string>> = {
-  duplicate: 'That email is already on the list. You are all set.',
   unavailable: `Signups are not switched on yet. Email ${CONTACT_EMAIL} and we will add you.`,
   error: `That did not go through. Try again, or email ${CONTACT_EMAIL}.`,
 };
@@ -22,6 +22,7 @@ const COMMENT_MAX = 2000;
 const labelClass = 'block font-label text-sm uppercase tracking-[0.14em] text-ink mb-2';
 
 export default function Contact() {
+  const { kitFormId, formspreeFormId } = useSettings();
   const headRef = useScrollReveal<HTMLDivElement>();
   const signupRef = useScrollReveal<HTMLDivElement>(100);
   const mailbagRef = useScrollReveal<HTMLDivElement>(200);
@@ -40,7 +41,7 @@ export default function Contact() {
     e.preventDefault();
     if (signupStatus === 'sending') return;
     setSignupStatus('sending');
-    setSignupStatus(await subscribe(firstName, email));
+    setSignupStatus(await subscribe(kitFormId, firstName, email));
   };
 
   const handleComment = async (e: React.FormEvent) => {
@@ -48,7 +49,7 @@ export default function Contact() {
     if (commentStatus === 'sending' || !comment.trim()) return;
     setCommentStatus('sending');
     // A filled trap means a bot: act as if it worked and store nothing.
-    const result = trap ? 'ok' : await sendComment(comment);
+    const result = trap ? 'ok' : await sendComment(formspreeFormId, comment);
     setCommentStatus(result);
     if (result === 'ok') setComment('');
   };
@@ -77,7 +78,7 @@ export default function Contact() {
           {signupStatus === 'ok' ? (
             <p role="status" className="flex items-start gap-3 text-lg font-medium text-cover">
               <Check size={24} className="shrink-0 mt-0.5" aria-hidden="true" />
-              You&rsquo;re on the list{firstName.trim() ? `, ${firstName.trim()}` : ''}. Rexie has been informed.
+              Almost there{firstName.trim() ? `, ${firstName.trim()}` : ''}. Check your inbox and confirm. Rexie has been informed.
             </p>
           ) : (
             <form onSubmit={handleSignup} className="flex flex-col gap-3">
@@ -127,7 +128,8 @@ export default function Contact() {
 
           <p className="mt-5 text-sm text-ink-soft">
             We <strong className="text-ink">DO NOT</strong> sell, trade, or barter your information. Rexie guards
-            it, and Rexie only talks to twins.
+            it, and Rexie only talks to twins. We only email about David&rsquo;s books and videos, and every email
+            has an unsubscribe link.
           </p>
         </div>
 

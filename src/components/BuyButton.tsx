@@ -1,5 +1,5 @@
 import { ShoppingBag } from 'lucide-react';
-import { buyHref, buyIsExternal } from '@/config';
+import { useSettings } from '@/settings-context';
 
 type Props = {
   /** `small` is the compact version used in the header. */
@@ -11,16 +11,18 @@ type Props = {
 };
 
 export default function BuyButton({ size = 'regular', tone = 'solid', className = '', onClick }: Props) {
+  const { buyUrl } = useSettings();
   const classes = ['btn-buy', size === 'small' && 'btn-buy--small', tone === 'inverse' && 'btn-buy--inverse', className]
     .filter(Boolean)
     .join(' ');
 
   return (
     <a
-      href={buyHref}
+      // Until the store link is set, Buy Now scrolls to the book description.
+      href={buyUrl || '#book'}
       onClick={onClick}
       className={classes}
-      {...(buyIsExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      {...(buyUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       <ShoppingBag size={size === 'small' ? 15 : 18} strokeWidth={2.25} aria-hidden="true" />
       Buy Now
