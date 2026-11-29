@@ -1,0 +1,48 @@
+# Rexie Books: server rules for Bluehost (Apache). Lives in public_html.
+# Each block is wrapped in <IfModule>, so a module the host lacks is skipped
+# instead of breaking the site.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# --- Always use HTTPS --------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- Never serve hidden files (.htaccess, .git, editor leftovers) ----------
+<IfModule mod_rewrite.c>
+  RewriteRule "(^|/)\." - [F]
+</IfModule>
+
+# --- Security headers --------------------------------------------------------
+<IfModule mod_headers.c>
+  # Only these sources may supply code, styles, fonts and media, and the page
+  # may only send data to itself, Kit (email list) and Formspree (comments).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://app.kit.com https://formspree.io; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Browsers remember to use HTTPS for 6 months. Sent only over HTTPS.
+  Header always set Strict-Transport-Security "max-age=15552000" "expr=%{HTTPS} == 'on'"
+
+  # Hashed build files never change: cache for a year. The page and the
+  # settings file always revalidate, so edits show on the next reload.
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "(index\.html|site-settings\.json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# --- Correct file types ------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType application/json .json
+  AddType image/jpeg .jpg .jpeg
+</IfModule>
