@@ -14,3 +14,6 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
   { label: 'Videos', href: '#videos' },
 ];
+
+/** Small design credit in the footer. Confirm the address before launch. */
+export const SITE_CREDIT = { name: 'BlackVault Group', url: 'https://blackvaultgroupllc.com' };

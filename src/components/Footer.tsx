@@ -1,6 +1,6 @@
 import { ArrowUp, Instagram, Mail } from 'lucide-react';
 import logo from '@/assets/rexie-books-logo.png';
-import { CONTACT_EMAIL, NAV_LINKS } from '@/config';
+import { CONTACT_EMAIL, NAV_LINKS, SITE_CREDIT } from '@/config';
 import { useSettings } from '@/settings-context';
 
 const headingClass = 'font-label text-sm font-medium uppercase tracking-[0.18em] text-tan mb-4';
@@ -80,7 +80,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-paper/15 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-paper/60">
-          <p>&copy; {year} Rexie Books. All rights reserved.</p>
+          <div className="flex flex-col gap-1">
+            <p>&copy; {year} Rexie Books. All rights reserved.</p>
+            <p className="text-xs text-paper/55">
+              Website by{' '}
+              <a href={SITE_CREDIT.url} className="hover:text-tan underline-offset-2 hover:underline transition-colors">
+                {SITE_CREDIT.name}
+              </a>
+            </p>
+          </div>
           <a href="#home" className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 hover:text-tan transition-colors">
             Back to top
             <ArrowUp size={16} aria-hidden="true" />
