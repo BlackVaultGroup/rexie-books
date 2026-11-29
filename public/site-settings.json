@@ -1,7 +1,7 @@
 {
   "_howTo": "Edit the values below in Bluehost File Manager, save, then reload the site. Links must start with https://. Leave a value empty (\"\") to switch that feature off.",
   "buyUrl": "",
-  "instagramUrl": "",
+  "instagramUrl": "https://www.instagram.com/rexiebooks/",
   "kitFormId": "",
   "formspreeFormId": ""
 }
