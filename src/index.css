@@ -123,7 +123,7 @@
   }
 
   .field {
-    @apply w-full px-4 py-2.5 bg-white border-2 border-ink/20 rounded-sm text-base text-ink transition-colors;
+    @apply w-full px-4 py-3 bg-white border border-ink/25 rounded-md text-base text-ink transition-[border-color,box-shadow];
   }
   .field::placeholder {
     @apply text-ink-soft/60;
@@ -131,6 +131,7 @@
   .field:focus {
     @apply border-cover;
     outline: none;
+    box-shadow: 0 0 0 3px rgb(36 68 154 / 0.18);
   }
 
 
