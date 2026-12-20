@@ -3,34 +3,23 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // Palette is sampled from the Housebroken cover and the Rexie Books logo.
       colors: {
-        gold: '#B08D57',
-        'rich-black': '#111111',
-        'secondary-gray': '#666666',
-        'alt-bg': '#F8F8F8',
+        paper: '#F9F9F2',
+        'paper-dim': '#EFEEE3',
+        ink: '#15171C',
+        'ink-soft': '#4D515C',
+        cover: '#24449A',
+        'cover-deep': '#1A3275',
+        tan: '#C9B98B',
+        stamp: '#BF2A2F',
+        monitor: '#0B0D0C',
+        pulse: '#6FCF7C',
       },
       fontFamily: {
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-      },
-      animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'fade-in': 'fadeIn 0.8s ease-out forwards',
-        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-12px)' },
-        },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(24px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
+        display: ['"Courier Prime"', '"Courier New"', 'Courier', 'monospace'],
+        label: ['Oswald', '"Arial Narrow"', 'Impact', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
     },
   },

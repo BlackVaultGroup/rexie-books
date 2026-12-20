@@ -1,41 +1,41 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import portrait from '@/assets/david-fletcher.jpg';
 
 export default function Author() {
   const imageRef = useScrollReveal<HTMLDivElement>();
-  const textRef = useScrollReveal<HTMLDivElement>(200);
+  const textRef = useScrollReveal<HTMLDivElement>(150);
 
   return (
-    <section id="author" className="section-padding bg-alt-bg">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+    <section id="author" className="section" aria-labelledby="author-heading">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20 items-center">
         <div ref={imageRef} className="flex justify-center lg:justify-start">
-          <div className="relative">
-            <div className="w-72 md:w-80 lg:w-96 aspect-[3/4] bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center rounded-sm">
-              <p className="text-secondary-gray text-sm uppercase tracking-widest">
-                Author Portrait Placeholder
-              </p>
-            </div>
-            <div className="absolute -bottom-4 -right-4 w-72 md:w-80 lg:w-96 aspect-[3/4] border border-gold/30 rounded-sm -z-10" />
+          <div className="relative w-64 sm:w-80 lg:w-full max-w-sm">
+            {/* The tan block slides in first, then the portrait wipes up over it. */}
+            <div className="portrait-backing absolute -bottom-4 -left-4 w-full h-full bg-tan rounded-sm" aria-hidden="true" />
+            <img
+              src={portrait}
+              alt="David Fletcher, seated on a stool, wearing glasses and a black mock-neck sweater"
+              width={1000}
+              height={1386}
+              loading="lazy"
+              className="portrait-photo relative w-full h-auto rounded-sm"
+            />
           </div>
         </div>
 
-        <div ref={textRef}>
-          <p className="text-gold text-xs uppercase tracking-[0.3em] font-sans font-medium mb-4">
-            Meet the Author
-          </p>
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-rich-black mb-2">
+        <div ref={textRef} className="min-w-0">
+          <p className="eyebrow mb-4">About the Author</p>
+          <h2 id="author-heading" className="text-4xl md:text-5xl text-ink mb-8">
             David Fletcher
           </h2>
-          <p className="text-secondary-gray text-sm uppercase tracking-widest mb-8">
-            Author &bull; Speaker &bull; Leader
-          </p>
-          <p className="text-secondary-gray text-lg leading-relaxed mb-6">
-            David Fletcher is an acclaimed author, keynote speaker, and thought leader whose work sits at the intersection of personal development, leadership, and authentic influence. With over two decades of experience guiding executives, entrepreneurs, and emerging leaders, David has become a trusted voice for those seeking to lead with both conviction and compassion.
-          </p>
-          <p className="text-secondary-gray text-lg leading-relaxed mb-6">
-            His writing has been featured in leading publications, and his speaking engagements span Fortune 500 companies, international conferences, and university lecture halls. David holds degrees from Columbia University and the London School of Economics, and currently resides in New York City.
-          </p>
-          <p className="text-secondary-gray text-lg leading-relaxed">
-            False Modesty Aside is his third book and represents the culmination of years of research into what separates those who lead with impact from those who remain on the sidelines.
+          <p className="text-lg md:text-xl text-ink-soft leading-relaxed max-w-[62ch]">
+            David Fletcher writes absurdist fiction for adults. He was born and raised in Eugene,
+            Oregon. When he was 20 years old, he had a chance meeting with author Ken Kesey (
+            <cite>One Flew Over the Cuckoo&rsquo;s Nest</cite>, <cite>Sometimes a Great Notion</cite>
+            ). During the visit, Kesey performed a magic trick wherein he seemingly made a drinking
+            glass pass through the dining room table. As a result, David totally immersed himself in
+            the study of magic. A day later, when that didn&rsquo;t pan out, he gave up and began
+            writing.
           </p>
         </div>
       </div>

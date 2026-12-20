@@ -1,26 +1,31 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
-import AboutBook from '@/components/AboutBook';
-import KeyTopics from '@/components/KeyTopics';
 import Author from '@/components/Author';
-import FeaturedQuote from '@/components/FeaturedQuote';
-import Testimonials from '@/components/Testimonials';
-import WhereToBuy from '@/components/WhereToBuy';
-import Newsletter from '@/components/Newsletter';
+import Contact from '@/components/Contact';
+import Videos from '@/components/Videos';
 import Footer from '@/components/Footer';
+import BuyBand from '@/components/BuyBand';
+import PulseDivider from '@/components/PulseDivider';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-paper overflow-x-clip">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-ink focus:text-paper focus:px-4 focus:py-2"
+      >
+        Skip to content
+      </a>
       <Navigation />
-      <Hero />
-      <AboutBook />
-      <KeyTopics />
-      <Author />
-      <FeaturedQuote />
-      <Testimonials />
-      <WhereToBuy />
-      <Newsletter />
+      <main id="main">
+        <Hero />
+        <PulseDivider />
+        <Author />
+        <Contact />
+        <PulseDivider />
+        <Videos />
+        <BuyBand />
+      </main>
       <Footer />
     </div>
   );
