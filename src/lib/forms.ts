@@ -1,27 +1,40 @@
 /**
  * Where the two forms send their data:
- * - Email list: Kit (kit.com). Kit emails each new subscriber a confirmation link.
+ * - Email list: any tool with a public sign-up form (Brevo, Kit, ...), chosen in
+ *   site-settings.json. The tool emails each new subscriber a confirmation link.
  * - Anonymous comments: Formspree (formspree.io), which emails each comment to
  *   the address on David's Formspree account and keeps a copy in its inbox page.
  */
 
+import type { SiteSettings } from '@/settings-context';
+
 export type FormResult = 'ok' | 'unavailable' | 'error';
 
-/** Adds one person to David's Kit form. */
-export async function subscribe(kitFormId: string, firstName: string, email: string): Promise<FormResult> {
-  if (!kitFormId) return 'unavailable';
+/** Adds one person to David's email list: the tool named in the settings file. */
+export async function subscribe(settings: SiteSettings, firstName: string, email: string): Promise<FormResult> {
+  const { emailList, kitFormId } = settings;
   const body = new FormData();
-  body.append('email_address', email.trim().toLowerCase());
-  body.append('fields[first_name]', firstName.trim());
+  let address: string;
+
+  if (emailList.formUrl) {
+    // Any tool's own sign-up form: post the fields its embed code names.
+    address = emailList.formUrl;
+    for (const [name, value] of Object.entries(emailList.extraFields)) body.append(name, value);
+    body.append(emailList.emailField, email.trim().toLowerCase());
+    body.append(emailList.nameField, firstName.trim());
+  } else if (kitFormId) {
+    // Kit's public form address takes the same plain form post as Kit's own embed code.
+    address = `https://app.kit.com/forms/${encodeURIComponent(kitFormId)}/subscriptions`;
+    body.append('email_address', email.trim().toLowerCase());
+    body.append('fields[first_name]', firstName.trim());
+  } else {
+    return 'unavailable';
+  }
+
   try {
-    // Kit's public form address takes a plain form post, the same way Kit's
-    // own embed code sends it. The browser cannot read Kit's reply across
-    // sites, so a completed request counts as success.
-    await fetch(`https://app.kit.com/forms/${encodeURIComponent(kitFormId)}/subscriptions`, {
-      method: 'POST',
-      mode: 'no-cors',
-      body,
-    });
+    // The browser cannot read the other site's reply, so a request that
+    // completes counts as success.
+    await fetch(address, { method: 'POST', mode: 'no-cors', body });
     return 'ok';
   } catch {
     return 'error';

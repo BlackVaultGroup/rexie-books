@@ -27,7 +27,8 @@ const iconClass = 'grid place-items-center w-9 h-9 rounded-full bg-cover/10 shri
 const titleClass = 'text-[1.0625rem] sm:text-xl xl:text-2xl text-ink mb-2';
 
 export default function Contact() {
-  const { kitFormId, formspreeFormId } = useSettings();
+  const settings = useSettings();
+  const { formspreeFormId } = settings;
   const headRef = useScrollReveal<HTMLDivElement>();
   const signupRef = useScrollReveal<HTMLDivElement>(100);
   const mailbagRef = useScrollReveal<HTMLDivElement>(200);
@@ -46,7 +47,7 @@ export default function Contact() {
     e.preventDefault();
     if (signupStatus === 'sending') return;
     setSignupStatus('sending');
-    setSignupStatus(await subscribe(kitFormId, firstName, email));
+    setSignupStatus(await subscribe(settings, firstName, email));
   };
 
   const handleComment = async (e: React.FormEvent) => {

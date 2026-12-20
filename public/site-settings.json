@@ -3,5 +3,12 @@
   "buyUrl": "https://www.amazon.com/dp/B0HMK9WQDC",
   "instagramUrl": "https://www.instagram.com/rexiebooks/",
   "kitFormId": "",
-  "formspreeFormId": "mqpbyqnq"
+  "emailList": {
+    "formUrl": "",
+    "emailField": "EMAIL",
+    "nameField": "FIRSTNAME",
+    "extraFields": {}
+  },
+  "formspreeFormId": "mqpbyqnq",
+  "_emailListHelp": "To use Brevo or another email tool: copy the address in its sign-up form code (the form action) into formUrl, and the field names (name=\"...\") into emailField and nameField. Add any other hidden fields under extraFields. Leave formUrl empty to switch the sign-up box off."
 }
