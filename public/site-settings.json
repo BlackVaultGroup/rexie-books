@@ -4,10 +4,10 @@
   "instagramUrl": "https://www.instagram.com/rexiebooks/",
   "kitFormId": "",
   "emailList": {
-    "formUrl": "",
+    "formUrl": "https://bea78b33.sibforms.com/serve/MUIFAOUUPt8xNyydREAcW0Qpoq33SA-fsi9ZC_DYqI-npAzq9E_8WISuL860wondDrXfJ5x5HlqSOr7IS1I-PwBvCPDu0LhnGVxpnMKKB5TqI6-QvI6-lFM2zvCSsknFQVm5MhrAehov66RGVaUb2ukYIf9mmfgqrdmKjctCny7epvPXfd9EAQ_xsIcv1aJjl-Dyg2NTGvAQSigCcg==",
     "emailField": "EMAIL",
     "nameField": "FIRSTNAME",
-    "extraFields": {}
+    "extraFields": { "locale": "en", "html_type": "simple" }
   },
   "formspreeFormId": "mqpbyqnq",
   "_emailListHelp": "To use Brevo or another email tool: copy the address in its sign-up form code (the form action) into formUrl, and the field names (name=\"...\") into emailField and nameField. Add any other hidden fields under extraFields. Leave formUrl empty to switch the sign-up box off."
