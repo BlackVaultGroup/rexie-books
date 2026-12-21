@@ -91,11 +91,10 @@ export default function Contact() {
               Be first to see the latest videos, and to receive updates on new books.
             </p>
 
-            {signupStatus === 'ok' ? (
+                      {signupStatus === 'ok' ? (
               <p role="status" className="flex items-start gap-3 text-lg font-medium text-cover">
                 <Check size={24} className="shrink-0 mt-0.5" aria-hidden="true" />
-                Almost there{firstName.trim() ? `, ${firstName.trim()}` : ''}. Check your inbox and confirm. Rexie has
-                been informed.
+                Thanks for signing up! We&rsquo;ll keep in touch.
               </p>
             ) : (
               <form onSubmit={handleSignup} className="flex flex-col gap-4 flex-1">
